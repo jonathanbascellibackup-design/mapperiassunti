@@ -1,12 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Study Suite</title>
-    <!-- Tesseract.js per OCR client-side -->
-    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
-    <!-- html2pdf.js per esportazione PDF -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
@@ -51,7 +50,6 @@
         svg { max-width: 100%; height: auto; }
         .node-text-box { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; height: 100%; padding: 4px; box-sizing: border-box; word-break: break-word; overflow: hidden; font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.15; }
 
-        /* MODALE UPGRADE PRO & PAGAMENTO */
         #upgradeModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; }
         .modal-content { background: white; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; max-height: 90vh; overflow-y: auto; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: relative; box-sizing: border-box; }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 28px; color: #333; cursor: pointer; font-weight: bold; background: #eee; width: 36px; height: 36px; line-height: 32px; border-radius: 50%; border: none; }
@@ -74,124 +72,119 @@
 </head>
 <body>
 
-    <!-- APPLICAZIONE PRINCIPALE -->
-    <div class="container" id="appContainer">
-        <div class="header-flex">
-            <h2>🚀 Smart Study Suite</h2>
-            <div>
-                <span id="userPlanBadge" class="badge-free">Piano FREE</span>
-                <button id="togglePlanBtn" class="btn" style="padding: 4px 10px; font-size: 11px; margin-left: 5px;">Passa a PRO</button>
-            </div>
-        </div>
-
-        <div class="section-box">
-            <h3>Opzione A: Importa immagine dal dispositivo</h3>
-            <label for="fileInput" class="btn">📁 Scegli Immagine</label>
-            <input type="file" id="fileInput" accept="image/*">
-            <div><img id="preview" alt="Anteprima" style="display:none;"></div>
-            <button id="scanBtn" class="btn btn-scan" style="display:none;">🔍 Scannerizza Testo</button>
-            <div id="loadingOCR" class="loading">Estrazione del testo in corso... ⏳</div>
-        </div>
-
-        <div class="section-box">
-            <h3>Opzione B: Incolla immagine dagli appunti</h3>
-            <button id="pasteImgBtn" class="btn">📋 Incolla Immagine qui</button>
-            <div style="font-size: 13px; color: #666; margin-top: 5px;">(Oppure clicca sotto e incolla direttamente)</div>
-        </div>
-
-        <div class="section-box" style="background: #fff;">
-            <h3>📝 Testo di Origine (Modificabile)</h3>
-            <textarea id="editableText" placeholder="Testo scannerizzato o incollato qui..."></textarea>
-
-            <div class="btn-group">
-                <button id="summarizeBtn" class="btn-action-main btn-summarize">✨ Riassunto</button>
-                <button id="schemaBtn" class="btn-action-main btn-pro-locked">📋 Schema <span class="pro-tag">PRO</span></button>
-                <button id="mapBtn" class="btn-action-main btn-pro-locked">🗺️ Mappa <span class="pro-tag">PRO</span></button>
-            </div>
-
-            <div id="loadingProcess" class="loading">L'IA sta elaborando la richiesta... 🤖</div>
-        </div>
-
-        <div class="result-box" id="summaryContainer" style="display:none;">
-            <h4>✨ Riassunto Generato:</h4>
-            <div id="outputSummary" style="white-space: pre-wrap;"></div>
-            <div class="action-bar">
-                <button id="copyBtn" class="btn btn-action btn-copy">📋 Copia</button>
-                <button id="pdfBtn" class="btn btn-action btn-pdf">📄 PDF Riassunto</button>
-            </div>
-        </div>
-
-        <div class="result-box" id="schemaContainer" style="display:none; background: #e8f4f8; border-color: #bee5eb;">
-            <h4 style="color: #0c5460;">📋 Schema Strutturato:</h4>
-            <div id="schemaPreviewContainer"></div>
-            <div class="action-bar" style="border-top-color: #bee5eb;">
-                <button id="downloadSchemaPdfBtn" class="btn btn-action btn-pdf">📄 PDF Schema</button>
-            </div>
-        </div>
-
-        <div class="result-box" id="mapContainer" style="display:none; background: #f3e5f5; border-color: #ce93d8;">
-            <h4 style="color: #4a148c;">🗺️ Mappa Concettuale Strutturata:</h4>
-            <div id="svgMapContainer"></div>
-            <div class="action-bar" style="border-top-color: #ce93d8;">
-                <button id="downloadMapPdfBtn" class="btn btn-action btn-pdf">📄 PDF Mappa</button>
-            </div>
+<div class="container" id="appContainer">
+    <div class="header-flex">
+        <h2>🚀 Smart Study Suite</h2>
+        <div>
+            <span id="userPlanBadge" class="badge-free">Piano FREE</span>
+            <button id="togglePlanBtn" class="btn" style="padding: 4px 10px; font-size: 11px; margin-left: 5px;">Passa a PRO</button>
         </div>
     </div>
 
-    <!-- MODALE UPGRADE PRO CON OPZIONI DI PAGAMENTO E INSERIMENTO CODICE -->
-    <div id="upgradeModal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="chiudiModalUpgrade()">×</button>
-            <h3>🚀 Passa a Smart Study PRO</h3>
-            <div class="price-tag">€2,99 <span style="font-size: 14px; color: #666;">/ mese</span></div>
-            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Sblocca schemi e mappe concettuali avanzate.</p>
+    <div class="section-box">
+        <h3>Opzione A: Importa immagine dal dispositivo</h3>
+        <label for="fileInput" class="btn">📁 Scegli Immagine</label>
+        <input type="file" id="fileInput" accept="image/*">
+        <div><img id="preview" alt="Anteprima" style="display:none;"></div>
+        <button id="scanBtn" class="btn btn-scan" style="display:none;">🔍 Scannerizza Testo</button>
+        <div id="loadingOCR" class="loading">Estrazione del testo in corso... ⏳</div>
+    </div>
 
-            <button id="main-buy-btn" class="btn-crypto" onclick="apriOpzioni()">Acquista PRO a 2.99€</button>
+    <div class="section-box">
+        <h3>Opzione B: Incolla immagine dagli appunti</h3>
+        <button id="pasteImgBtn" class="btn">📋 Incolla Immagine qui</button>
+        <div style="font-size: 13px; color: #666; margin-top: 5px;">(Oppure clicca sotto e incolla direttamente)</div>
+    </div>
 
-            <div id="options-container">
-                <button class="btn-crypto" onclick="inviaInBtc()">Paga ora in BTC</button>
-                <button class="btn-crypto btn-secondary" onclick="apriWidgetCompra()">Non ho BTC (Compra al volo)</button>
-                <button class="btn-crypto btn-code" onclick="mostraSezioneCodiceDiretto()">Ho già un codice a 15 cifre</button>
-            </div>
+    <div class="section-box" style="background: #fff;">
+        <h3>📝 Testo di Origine (Modificabile)</h3>
+        <textarea id="editableText" placeholder="Testo scannerizzato o incollato qui..."></textarea>
+        <div class="btn-group">
+            <button id="summarizeBtn" class="btn-action-main btn-summarize">✨ Riassunto</button>
+            <button id="schemaBtn" class="btn-action-main btn-pro-locked">📋 Schema <span class="pro-tag">PRO</span></button>
+            <button id="mapBtn" class="btn-action-main btn-pro-locked">🗺️ Mappa <span class="pro-tag">PRO</span></button>
+        </div>
+        <div id="loadingProcess" class="loading">L'IA sta elaborando la richiesta... 🤖</div>
+    </div>
 
-            <div id="code-input-section">
-                <h4 style="color: #6f42c1; margin: 5px 0;">Inserisci Codice Pro</h4>
-                <p style="font-size: 13px;">Digita il tuo codice di attivazione:</p>
-                <input type="text" id="direct-code-input" class="auth-input" placeholder="15 cifre..." maxlength="15" oninput="validaLunghezzaDiretta()">
-                <div id="direct-input-error" class="warning-text"></div>
-                <button class="btn-crypto btn-code" id="verify-direct-code-btn" style="margin-top: 10px;" onclick="verificaCodiceDiretto()" disabled>Verifica e Attiva PRO</button>
-            </div>
-
-            <div id="payment-details">
-                <p style="font-size: 13px; margin-bottom: 3px;">Invia l'importo esatto in BTC all'indirizzo:</p>
-                <div class="crypto-address">bc1q7tv6tw732q2q30fqk9wwqw8u39d3nenjmhkv65</div>
-                <p style="font-size: 13px;">Importo stimato: <strong id="btc-val">Calcolo in corso...</strong></p>
-                <div id="status">In attesa della transazione sulla Blockchain...</div>
-            </div>
-
-            <div id="activation-section">
-                <h4 style="color: #28a745; margin: 5px 0;">Pagamento Rilevato!</h4>
-                <p style="font-size: 13px;">Inserisci il tuo codice (minimo 15 caratteri) per registrare l'attivazione:</p>
-                <input type="text" id="pro-code-input" class="auth-input" placeholder="Inserisci codice..." oninput="validaLunghezza()">
-                <div id="input-error" class="warning-text"></div>
-                <button class="btn-crypto" id="submit-code-btn" style="margin-top: 10px;" onclick="verificaESalvaCodice()" disabled>Registra Codice Pro</button>
-            </div>
-
-            <iframe id="onramp-frame" src="" style="display:none;"></iframe>
-
-            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
-                <button class="btn" style="background-color: #6c757d; width: 100%; padding: 8px;" onclick="chiudiModalUpgrade()">Chiudi</button>
-            </div>
+    <div class="result-box" id="summaryContainer" style="display:none;">
+        <h4>✨ Riassunto Generato:</h4>
+        <div id="outputSummary" style="white-space: pre-wrap;"></div>
+        <div class="action-bar">
+            <button id="copyBtn" class="btn btn-action btn-copy">📋 Copia</button>
+            <button id="pdfBtn" class="btn btn-action btn-pdf">📄 PDF Riassunto</button>
         </div>
     </div>
+
+    <div class="result-box" id="schemaContainer" style="display:none; background: #e8f4f8; border-color: #bee5eb;">
+        <h4 style="color: #0c5460;">📋 Schema Strutturato:</h4>
+        <div id="schemaPreviewContainer"></div>
+        <div class="action-bar" style="border-top-color: #bee5eb;">
+            <button id="downloadSchemaPdfBtn" class="btn btn-action btn-pdf">📄 PDF Schema</button>
+        </div>
+    </div>
+
+    <div class="result-box" id="mapContainer" style="display:none; background: #f3e5f5; border-color: #ce93d8;">
+        <h4 style="color: #4a148c;">🗺️ Mappa Concettuale Strutturata:</h4>
+        <div id="svgMapContainer"></div>
+        <div class="action-bar" style="border-top-color: #ce93d8;">
+            <button id="downloadMapPdfBtn" class="btn btn-action btn-pdf">📄 PDF Mappa</button>
+        </div>
+    </div>
+</div>
+
+<div id="upgradeModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="chiudiModalUpgrade()">×</button>
+        <h3>🚀 Passa a Smart Study PRO</h3>
+        <div class="price-tag">€2,99 <span style="font-size: 14px; color: #666;">/ mese</span></div>
+        <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Sblocca schemi e mappe concettuali avanzate.</p>
+
+        <button id="main-buy-btn" class="btn-crypto" onclick="apriOpzioni()">Acquista PRO a 2.99€</button>
+
+        <div id="options-container">
+            <button class="btn-crypto" onclick="inviaInBtc()">Paga ora in BTC</button>
+            <button class="btn-crypto btn-secondary" onclick="apriWidgetCompra()">Non ho BTC (Compra al volo)</button>
+            <button class="btn-crypto btn-code" onclick="mostraSezioneCodiceDiretto()">Ho già un codice a 15 cifre</button>
+        </div>
+
+        <div id="code-input-section">
+            <h4 style="color: #6f42c1; margin: 5px 0;">Inserisci Codice Pro</h4>
+            <p style="font-size: 13px;">Digita il tuo codice di attivazione:</p>
+            <input type="text" id="direct-code-input" class="auth-input" placeholder="15 cifre..." maxlength="15" oninput="validaLunghezzaDiretta()">
+            <div id="direct-input-error" class="warning-text"></div>
+            <button class="btn-crypto btn-code" id="verify-direct-code-btn" style="margin-top: 10px;" onclick="verificaCodiceDiretto()" disabled>Verifica e Attiva PRO</button>
+        </div>
+
+        <div id="payment-details">
+            <p style="font-size: 13px; margin-bottom: 3px;">Invia l'importo esatto in BTC all'indirizzo:</p>
+            <div class="crypto-address">bc1q7tv6tw732q2q30fqk9wwqw8u39d3nenjmhkv65</div>
+            <p style="font-size: 13px;">Importo stimato: <strong id="btc-val">Calcolo in corso...</strong></p>
+            <div id="status">In attesa della transazione sulla Blockchain...</div>
+        </div>
+
+        <div id="activation-section">
+            <h4 style="color: #28a745; margin: 5px 0;">Pagamento Rilevato!</h4>
+            <p style="font-size: 13px;">Inserisci il tuo codice (minimo 15 caratteri) per registrare l'attivazione:</p>
+            <input type="text" id="pro-code-input" class="auth-input" placeholder="Inserisci codice..." oninput="validaLunghezza()">
+            <div id="input-error" class="warning-text"></div>
+            <button class="btn-crypto" id="submit-code-btn" style="margin-top: 10px;" onclick="verificaESalvaCodice()" disabled>Registra Codice Pro</button>
+        </div>
+
+        <iframe id="onramp-frame" src="" style="display:none;"></iframe>
+
+        <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+            <button class="btn" style="background-color: #6c757d; width: 100%; padding: 8px;" onclick="chiudiModalUpgrade()">Chiudi</button>
+        </div>
+    </div>
+</div>
 
 <script>
     const GOOGLE_API_KEY = "AQ.Ab8RN6ICoSmNuHiNDVPtMYfHSBwr-U_Yozq-wf8zJt1b_TqP3Q";
 
-    // --- CONFIGURAZIONE PAGAMENTO E API ---
     const MY_ADDRESS = "bc1q7tv6tw732q2q30fqk9wwqw8u39d3nenjmhkv65";
     const EUR_PRICE = 2.99;
-    const PAY_TOLERANCE = 0.85; // accetta fino al 15% in meno (commissioni/oscillazioni)
+    const PAY_TOLERANCE = 0.85;
     const API_ENDPOINT = "https://api.npoint.io/9fc401366189bee3cc82";
     const PRO_STORAGE_KEY = "smartStudyProCode";
     const NS = "http://www.w3.org/2000/svg";
@@ -211,7 +204,6 @@
     const mapContainer = $('mapContainer'), svgMapContainer = $('svgMapContainer'), downloadMapPdfBtn = $('downloadMapPdfBtn');
     const userPlanBadge = $('userPlanBadge'), togglePlanBtn = $('togglePlanBtn'), upgradeModal = $('upgradeModal');
 
-    // Sicurezza: l'output dell'IA non va mai inserito nell'HTML senza escape
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     const store = {
@@ -297,10 +289,10 @@
         $(btnId).disabled = !ok;
         $(btnId).style.opacity = ok ? "1" : "0.5";
     }
+
     const validaLunghezzaDiretta = () => validaCampo('direct-code-input', 'direct-input-error', 'verify-direct-code-btn');
     const validaLunghezza = () => validaCampo('pro-code-input', 'input-error', 'submit-code-btn');
 
-    // --- Database codici (npoint) ---
     async function leggiCodici() {
         const r = await fetch(API_ENDPOINT, { cache: 'no-store' });
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -308,9 +300,9 @@
         const items = Array.isArray(data) ? data : (data.codes || data.items || []);
         return { data, items };
     }
+
     const haCodice = (items, c) => items.some(i => i && (i.Name === c || i.name === c || i.code === c));
 
-    // npoint sostituisce l'intero documento a ogni POST: si rimanda l'elenco completo + il nuovo codice
     async function registraCodice(data, codice) {
         const voce = { Name: codice, createdAt: new Date().toISOString() };
         let body;
@@ -342,7 +334,6 @@
         }
     }
 
-    // --- Pagamento BTC ---
     async function preparaPagamento() {
         baselineTxids = new Set();
         minSats = null;
@@ -382,11 +373,9 @@
         const iframe = $('onramp-frame');
         iframe.src = widgetUrl;
         iframe.style.display = 'block';
-        // Prima il widget non avviava alcun controllo: il pagamento non veniva mai rilevato
         if (await preparaPagamento()) avviaControlloPagamento();
     }
 
-    // Rileva solo transazioni NUOVE (non presenti all'apertura) che accreditano l'importo atteso
     async function verificaPagamentoBlockchain() {
         try {
             const res = await fetch(`https://mempool.space/api/address/${MY_ADDRESS}/txs`);
@@ -425,14 +414,12 @@
             chiudiModalUpgrade();
             alert("🎉 Codice registrato con successo! Versione PRO attivata.");
         } catch (e) {
-            // Prima, in caso di errore, il PRO veniva attivato comunque
             console.error("Errore di connessione all'API:", e);
             alert("Errore di connessione al server: il codice non è stato registrato. Riprova.");
             resetBtn('submit-code-btn', 'Registra Codice Pro', true);
         }
     }
 
-    // --- OCR ---
     function mostraAnteprima(blob) {
         if (preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);
         const u = URL.createObjectURL(blob);
@@ -449,8 +436,13 @@
             const t = result.data.text.trim();
             if (t) editableText.value = t;
             else alert("Nessun testo trovato nell'immagine.");
-        } catch (err) { console.error(err); alert("Errore OCR."); }
-        finally { loadingOCR.style.display = 'none'; scanBtn.disabled = false; }
+        } catch (err) {
+            console.error(err);
+            alert("Errore OCR.");
+        } finally {
+            loadingOCR.style.display = 'none';
+            scanBtn.disabled = false;
+        }
     }
 
     fileInput.addEventListener('change', (e) => {
@@ -459,10 +451,12 @@
         selectedFile = f;
         mostraAnteprima(f);
         scanBtn.style.display = 'inline-block';
-        e.target.value = ''; // permette di riselezionare lo stesso file
+        e.target.value = '';
     });
 
-    scanBtn.addEventListener('click', () => { if (selectedFile) eseguiOCR(selectedFile); });
+    scanBtn.addEventListener('click', () => {
+        if (selectedFile) eseguiOCR(selectedFile);
+    });
 
     function handleImageBlob(blob) {
         selectedFile = blob;
@@ -482,7 +476,9 @@
                 }
             }
             alert("Nessuna immagine negli appunti.");
-        } catch (err) { editableText.focus(); }
+        } catch (err) {
+            editableText.focus();
+        }
     });
 
     window.addEventListener('paste', (e) => {
@@ -497,40 +493,93 @@
     });
 
     // --- IA (Gemini) ---
+    // Modelli aggiornati e gestione più robusta degli errori API.
     async function fetchModelResponse(systemPrompt, userPrompt, json = false) {
-        const models = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+        const models = [
+            "gemini-3.8-flash",
+            "gemini-3.5-flash-lite"
+        ];
+
         const errors = [];
 
         for (const model of models) {
             try {
-                const generationConfig = { temperature: 0.1 };
-                if (json) generationConfig.responseMimeType = "application/json";
-                const res = await fetch(
+                const generationConfig = {
+                    temperature: 0.1
+                };
+
+                if (json) {
+                    generationConfig.responseMimeType = "application/json";
+                }
+
+                const response = await fetch(
                     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
                     {
                         method: "POST",
-                        headers: { "Content-Type": "application/json", "x-goog-api-key": GOOGLE_API_KEY },
+                        headers: {
+                            "Content-Type": "application/json",
+                            "x-goog-api-key": GOOGLE_API_KEY
+                        },
                         body: JSON.stringify({
-                            systemInstruction: { parts: [{ text: systemPrompt }] },
-                            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                            systemInstruction: {
+                                parts: [{ text: systemPrompt }]
+                            },
+                            contents: [{
+                                role: "user",
+                                parts: [{ text: userPrompt }]
+                            }],
                             generationConfig
                         })
                     }
                 );
-                const data = await res.json().catch(() => ({}));
-                if (res.ok) {
-                    const out = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-                    if (out) return out;
-                    errors.push(`${model}: risposta vuota${data?.promptFeedback?.blockReason ? " (" + data.promptFeedback.blockReason + ")" : ""}`);
-                } else {
-                    const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-                    errors.push(`${model} [${res.status}]: ${msg}`);
+
+                const rawResponse = await response.text();
+                let data;
+
+                try {
+                    data = rawResponse ? JSON.parse(rawResponse) : {};
+                } catch {
+                    throw new Error(
+                        `${model}: Google ha restituito una risposta non JSON.`
+                    );
                 }
-            } catch (err) {
-                errors.push(`${model} [Errore]: ${err?.message || String(err)}`);
+
+                if (!response.ok) {
+                    const message = data?.error?.message || response.statusText;
+                    errors.push(`${model} [HTTP ${response.status}]: ${message}`);
+
+                    // In caso di errore del modello si prova il successivo.
+                    continue;
+                }
+
+                const candidate = data?.candidates?.[0];
+                const parts = candidate?.content?.parts || [];
+
+                const output = parts
+                    .filter(part => typeof part.text === "string")
+                    .map(part => part.text)
+                    .join("")
+                    .trim();
+
+                if (output) {
+                    return output;
+                }
+
+                const reason = candidate?.finishReason ||
+                    data?.promptFeedback?.blockReason ||
+                    "Risposta vuota";
+
+                errors.push(`${model}: ${reason}`);
+
+            } catch (error) {
+                errors.push(`${model}: ${error.message || String(error)}`);
             }
         }
-        throw new Error(errors.join("\n"));
+
+        throw new Error(
+            "Nessun modello Gemini ha risposto correttamente:\n\n" +
+            errors.join("\n\n")
+        );
     }
 
     function parseJson(s) {
@@ -553,38 +602,89 @@
 
     summarizeBtn.addEventListener('click', async () => {
         const text = editableText.value.trim();
-        if (!text) { alert("Inserisci del testo!"); return; }
+        if (!text) {
+            alert("Inserisci del testo!");
+            return;
+        }
+
         setBusy(true);
+
         try {
-            const res = await fetchModelResponse("Sei un assistente accademico. Crea un riassunto sintetico, non puoi usare più della metà dei token inviati. È obbligatorio limitare l'uso di caratteri speciali, puoi usare solo segni di punteggiatura e virgolette ma non segni strani che possano rendere meno comprensibile il riassunto.", `Riassumi:\n\n${text}`);
+            const res = await fetchModelResponse(
+                "Sei un assistente accademico. Crea un riassunto sintetico, non puoi usare più della metà dei token inviati. È obbligatorio limitare l'uso di caratteri speciali, puoi usare solo segni di punteggiatura e virgolette ma non segni strani che possano rendere meno comprensibile il riassunto.",
+                `Riassumi:\n\n${text}`
+            );
+
             outputSummary.textContent = res;
             summaryContainer.style.display = 'block';
-        } catch (e) { alert("Errore riassunto:\n" + (e?.message || e)); }
-        finally { setBusy(false); }
+
+        } catch (e) {
+            alert("Errore riassunto:\n" + (e?.message || e));
+        } finally {
+            setBusy(false);
+        }
     });
 
     schemaBtn.addEventListener('click', async () => {
-        if (!isPro) { upgradeModal.style.display = 'flex'; return; }
+        if (!isPro) {
+            upgradeModal.style.display = 'flex';
+            return;
+        }
+
         const text = editableText.value.trim();
-        if (!text) { alert("Inserisci del testo!"); return; }
+        if (!text) {
+            alert("Inserisci del testo!");
+            return;
+        }
+
         setBusy(true);
 
-        const prompt = `Estrai uno schema in formato JSON puro (senza markdown):\n{\n  "titolo": "Titolo",\n  "rami": [\n    {\n      "categoria": "Area",\n      "punti": ["punto 1", "punto 2"]\n    }\n  ]\n}`;
+        const prompt = `Estrai uno schema in formato JSON puro (senza markdown):
+{
+  "titolo": "Titolo",
+  "rami": [
+    {
+      "categoria": "Area",
+      "punti": ["punto 1", "punto 2"]
+    }
+  ]
+}`;
+
         try {
-            const data = parseJson(await fetchModelResponse("Sei un estrattore JSON.", `${prompt}\n\nTesto:\n${text}`, true));
-            if (!Array.isArray(data.rami) || !data.rami.length) throw new Error("Lo schema generato non contiene rami.");
+            const data = parseJson(
+                await fetchModelResponse(
+                    "Sei un estrattore JSON.",
+                    `${prompt}\n\nTesto:\n${text}`,
+                    true
+                )
+            );
+
+            if (!Array.isArray(data.rami) || !data.rami.length) {
+                throw new Error("Lo schema generato non contiene rami.");
+            }
 
             let html = `<div class="map-root"><div class="map-main-node">📌 ${esc(data.titolo)}</div><div class="map-branches">`;
+
             data.rami.forEach(r => {
                 html += `<div class="map-branch-card"><div class="map-branch-title">${esc(r.categoria)}</div><ul class="map-subnodes">`;
-                (Array.isArray(r.punti) ? r.punti : []).forEach(p => html += `<li>🔹 ${esc(p)}</li>`);
+
+                (Array.isArray(r.punti) ? r.punti : []).forEach(p => {
+                    html += `<li>🔹 ${esc(p)}</li>`;
+                });
+
                 html += `</ul></div>`;
             });
+
             html += `</div></div>`;
+
             schemaPreviewContainer.innerHTML = html;
             schemaContainer.style.display = 'block';
-        } catch (e) { alert("Errore generazione schema:\n" + (e?.message || e)); }
-        finally { setBusy(false); }
+
+        } catch (e) {
+            alert("Errore generazione schema:\n" + (e?.message || e));
+        } finally {
+            setBusy(false);
+        }
     });
 
     function createNodeHTML(x, y, w, h, text, bg, border, textColor = "#333", bold = false) {
@@ -604,9 +704,17 @@
     }
 
     mapBtn.addEventListener('click', async () => {
-        if (!isPro) { upgradeModal.style.display = 'flex'; return; }
+        if (!isPro) {
+            upgradeModal.style.display = 'flex';
+            return;
+        }
+
         const text = editableText.value.trim();
-        if (!text) { alert("Inserisci del testo!"); return; }
+        if (!text) {
+            alert("Inserisci del testo!");
+            return;
+        }
+
         setBusy(true);
 
         const prompt = `Crea una mappa concettuale gerarchica e relazionale in formato JSON puro (senza markdown).
@@ -624,14 +732,27 @@ Formato JSON rigoroso:
 }`;
 
         try {
-            const mapData = parseJson(await fetchModelResponse("Sei un esperto di mappe concettuali strutturate ad albero.", `${prompt}\n\nTesto:\n${text}`, true));
+            const mapData = parseJson(
+                await fetchModelResponse(
+                    "Sei un esperto di mappe concettuali strutturate ad albero.",
+                    `${prompt}\n\nTesto:\n${text}`,
+                    true
+                )
+            );
+
             const rami = Array.isArray(mapData.rami) ? mapData.rami : [];
             const totalRami = rami.length;
-            if (!totalRami) throw new Error("La mappa generata non contiene rami.");
+
+            if (!totalRami) {
+                throw new Error("La mappa generata non contiene rami.");
+            }
 
             let maxSubNodi = 1;
+
             rami.forEach(r => {
-                if (Array.isArray(r.sotto_concetti) && r.sotto_concetti.length > maxSubNodi) maxSubNodi = r.sotto_concetti.length;
+                if (Array.isArray(r.sotto_concetti) && r.sotto_concetti.length > maxSubNodi) {
+                    maxSubNodi = r.sotto_concetti.length;
+                }
             });
 
             const svgWidth = Math.max(900, totalRami * 230);
@@ -640,10 +761,16 @@ Formato JSON rigoroso:
             const cy = 50;
 
             let svgHtml = `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" width="100%" height="${Math.min(600, svgHeight)}px" xmlns="http://www.w3.org/2000/svg">`;
+
             svgHtml += `<defs><marker id="arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f42c1"/></marker></defs>`;
 
             const cW = 260, cH = 55;
-            svgHtml += createNodeHTML(cx - cW/2, cy, cW, cH, mapData.centro || "Argomento", "#6f42c1", "#4a148c", "white", true);
+
+            svgHtml += createNodeHTML(
+                cx - cW / 2, cy, cW, cH,
+                mapData.centro || "Argomento",
+                "#6f42c1", "#4a148c", "white", true
+            );
 
             const branchWidth = svgWidth / totalRami;
 
@@ -656,11 +783,17 @@ Formato JSON rigoroso:
                 const midX = (cx + rx) / 2;
                 const midY = (cy + cH + ry) / 2;
                 const relText = esc(ramo.relazione || "collega");
+
                 svgHtml += `<rect x="${midX - 30}" y="${midY - 10}" width="60" height="18" rx="4" fill="white" stroke="#ce93d8" stroke-width="1"/>`;
                 svgHtml += `<text x="${midX}" y="${midY + 3}" font-size="10" fill="#4a148c" font-weight="bold" text-anchor="middle">${relText}</text>`;
 
                 const rW = 190, rH = 50;
-                svgHtml += createNodeHTML(rx - rW/2, ry, rW, rH, ramo.categoria, "#e1bee7", "#6f42c1", "#4a148c", true);
+
+                svgHtml += createNodeHTML(
+                    rx - rW / 2, ry, rW, rH,
+                    ramo.categoria,
+                    "#e1bee7", "#6f42c1", "#4a148c", true
+                );
 
                 const subNodi = Array.isArray(ramo.sotto_concetti) ? ramo.sotto_concetti : [];
                 const subStartY = ry + rH + 35;
@@ -668,15 +801,26 @@ Formato JSON rigoroso:
                 subNodi.forEach((sub, subIndex) => {
                     const subY = subStartY + (subIndex * 70);
                     const sW = 180, sH = 50;
-                    const prevBottomY = (subIndex === 0) ? (ry + rH) : (subStartY + ((subIndex - 1) * 70) + sH);
+
+                    const prevBottomY = (subIndex === 0)
+                        ? (ry + rH)
+                        : (subStartY + ((subIndex - 1) * 70) + sH);
+
                     svgHtml += `<line x1="${rx}" y1="${prevBottomY}" x2="${rx}" y2="${subY}" stroke="#ce93d8" stroke-width="2" marker-end="url(#arrow)"/>`;
-                    svgHtml += createNodeHTML(rx - sW/2, subY, sW, sH, sub, "#ffffff", "#6f42c1", "#333", false);
+
+                    svgHtml += createNodeHTML(
+                        rx - sW / 2, subY, sW, sH,
+                        sub,
+                        "#ffffff", "#6f42c1", "#333", false
+                    );
                 });
             });
 
             svgHtml += `</svg>`;
+
             svgMapContainer.innerHTML = svgHtml;
             mapContainer.style.display = 'block';
+
         } catch (e) {
             console.error(e);
             alert("Errore durante la generazione della mappa concettuale strutturata:\n" + (e?.message || e));
@@ -685,47 +829,74 @@ Formato JSON rigoroso:
         }
     });
 
-    // --- Copia ed esportazione PDF ---
     copyBtn.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(outputSummary.textContent);
             copyBtn.textContent = "✅ Copiato!";
             setTimeout(() => copyBtn.textContent = "📋 Copia", 2000);
-        } catch (e) { alert("Impossibile copiare negli appunti. Seleziona il testo e copialo a mano."); }
+        } catch (e) {
+            alert("Impossibile copiare negli appunti. Seleziona il testo e copialo a mano.");
+        }
     });
 
     pdfBtn.addEventListener('click', () => {
         const el = document.createElement('div');
         el.style.padding = '20px';
-        const h = document.createElement('h2'); h.textContent = '📖 Riassunto';
-        const p = document.createElement('p'); p.style.whiteSpace = 'pre-wrap'; p.textContent = outputSummary.textContent; // textContent: niente HTML iniettato
+
+        const h = document.createElement('h2');
+        h.textContent = '📖 Riassunto';
+
+        const p = document.createElement('p');
+        p.style.whiteSpace = 'pre-wrap';
+        p.textContent = outputSummary.textContent;
+
         el.append(h, p);
-        html2pdf().set({ margin: 15, filename: 'Riassunto.pdf' }).from(el).save();
+
+        html2pdf().set({
+            margin: 15,
+            filename: 'Riassunto.pdf'
+        }).from(el).save();
     });
 
     downloadSchemaPdfBtn.addEventListener('click', () => {
-        html2pdf().set({ margin: 10, filename: 'Schema.pdf', html2canvas: { scale: 2 } }).from(schemaPreviewContainer).save();
+        html2pdf().set({
+            margin: 10,
+            filename: 'Schema.pdf',
+            html2canvas: { scale: 2 }
+        }).from(schemaPreviewContainer).save();
     });
 
-    // html2canvas non disegna i foreignObject: solo per il PDF li converto in <text> su una COPIA dell'SVG (a schermo non cambia nulla)
     function mappaPerPdf() {
         const svg = svgMapContainer.querySelector('svg');
         if (!svg) return null;
+
         const c = svg.cloneNode(true);
         const [, , w, h] = c.getAttribute('viewBox').split(' ').map(Number);
+
         c.setAttribute('width', 1000);
         c.setAttribute('height', Math.round(1000 * h / w));
 
         c.querySelectorAll('foreignObject').forEach(fo => {
             const d = fo.firstElementChild;
             const fs = parseFloat(d.style.fontSize) || 11;
-            const x = +fo.getAttribute('x'), y = +fo.getAttribute('y'), fw = +fo.getAttribute('width'), fh = +fo.getAttribute('height');
+            const x = +fo.getAttribute('x');
+            const y = +fo.getAttribute('y');
+            const fw = +fo.getAttribute('width');
+            const fh = +fo.getAttribute('height');
+
             const maxC = Math.max(8, Math.floor((fw - 8) / (fs * 0.55)));
-            const lines = []; let cur = '';
+            const lines = [];
+            let cur = '';
+
             d.textContent.trim().split(/\s+/).forEach(word => {
-                if (cur && (cur + ' ' + word).length > maxC) { lines.push(cur); cur = word; }
-                else cur = cur ? cur + ' ' + word : word;
+                if (cur && (cur + ' ' + word).length > maxC) {
+                    lines.push(cur);
+                    cur = word;
+                } else {
+                    cur = cur ? cur + ' ' + word : word;
+                }
             });
+
             if (cur) lines.push(cur);
 
             const t = document.createElementNS(NS, 'text');
@@ -734,7 +905,10 @@ Formato JSON rigoroso:
             t.setAttribute('fill', d.style.color);
             t.setAttribute('font-weight', d.style.fontWeight);
             t.setAttribute('font-family', 'Segoe UI, Tahoma, sans-serif');
-            const lh = fs * 1.15, y0 = y + fh / 2 - (lines.length - 1) * lh / 2;
+
+            const lh = fs * 1.15;
+            const y0 = y + fh / 2 - (lines.length - 1) * lh / 2;
+
             lines.forEach((l, i) => {
                 const s = document.createElementNS(NS, 'tspan');
                 s.setAttribute('x', x + fw / 2);
@@ -743,32 +917,54 @@ Formato JSON rigoroso:
                 s.textContent = l;
                 t.appendChild(s);
             });
+
             fo.replaceWith(t);
         });
 
         const wrap = document.createElement('div');
         wrap.style.background = '#fff';
         wrap.appendChild(c);
+
         return wrap;
     }
 
     downloadMapPdfBtn.addEventListener('click', () => {
         const wrap = mappaPerPdf();
         if (!wrap) return;
-        html2pdf().set({ margin: 10, filename: 'Mappa_Strutturata.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(wrap).save();
+
+        html2pdf().set({
+            margin: 10,
+            filename: 'Mappa_Strutturata.pdf',
+            html2canvas: { scale: 2 },
+            jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'landscape'
+            }
+        }).from(wrap).save();
     });
 
-    // --- Avvio: ripristina il PRO salvato (ricontrollando il codice) ---
+    // --- Avvio: ripristina il PRO salvato ---
     updatePlanUI();
+
     (async () => {
         const salvato = store.get();
         if (!salvato) return;
+
         isPro = true;
         updatePlanUI();
+
         try {
             const { items } = await leggiCodici();
-            if (!haCodice(items, salvato)) { isPro = false; store.del(); updatePlanUI(); }
-        } catch (e) { /* offline: si mantiene il PRO salvato */ }
+
+            if (!haCodice(items, salvato)) {
+                isPro = false;
+                store.del();
+                updatePlanUI();
+            }
+        } catch (e) {
+            // Offline: si mantiene il PRO salvato.
+        }
     })();
 </script>
 
