@@ -689,6 +689,8 @@
 
     async function fetchModelResponse(systemPrompt, userPrompt) {
         const key = GROQ_API_KEY;
+        const errors = [];
+
         if (key && key.startsWith("AQ.")) {
             const geminiModels = ["gemini-2.5-flash", "gemini-2.0-flash"];
             for (const gModel of geminiModels) {
@@ -705,11 +707,17 @@
                             })
                         }
                     );
-                    const gData = await gRes.json();
-                    const out = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (gRes.ok && out) return out;
+                    const gData = await gRes.json().catch(() => ({}));
+                    if (gRes.ok) {
+                        const out = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (out) return out;
+                        errors.push(`Google (${gModel}): risposta vuota o senza testo`);
+                    } else {
+                        const msg = gData?.error?.message || gRes.statusText || `HTTP ${gRes.status}`;
+                        errors.push(`Google (${gModel}) [${gRes.status}]: ${msg}`);
+                    }
                 } catch (gErr) {
-                    console.warn(`Fallback da ${gModel}`);
+                    errors.push(`Google (${gModel}) [Rete/Eccezione]: ${gErr?.message || String(gErr)}`);
                 }
             }
         }
@@ -726,11 +734,18 @@
                         temperature: 0.1
                     })
                 });
-                const data = await res.json();
-                if (res.ok && data.choices && data.choices.length > 0) return data.choices[0].message.content;
-            } catch (err) { console.warn(`Fallback da ${model}`); }
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.choices && data.choices.length > 0) {
+                    return data.choices[0].message.content;
+                }
+                const gMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+                errors.push(`Groq (${model}) [${res.status}]: ${gMsg}`);
+            } catch (err) {
+                errors.push(`Groq (${model}) [Rete/Eccezione]: ${err?.message || String(err)}`);
+            }
         }
-        throw new Error("Server occupati.");
+
+        throw new Error(errors.length ? errors.join("\n") : "Server occupati.");
     }
 
     function hideAllContainers() {
@@ -747,7 +762,7 @@
             const res = await fetchModelResponse("Sei un assistente accademico. Crea un riassunto sintetico, non puoi usare più della metà dei token inviati. È obbligatorio limitare l'uso di caratteri speciali, puoi usare solo segni di punteggiatura e virgolette ma non segni strani che possano rendere meno comprensibile il riassunto.", `Riassumi:\n\n${text}`);
             outputSummary.textContent = res;
             summaryContainer.style.display = 'block';
-        } catch (e) { alert("Errore riassunto."); }
+        } catch (e) { alert("Errore riassunto:\n" + (e?.message || e)); }
         finally { loadingProcess.style.display = 'none'; }
     });
 
@@ -773,7 +788,7 @@
             html += `</div></div>`;
             schemaPreviewContainer.innerHTML = html;
             schemaContainer.style.display = 'block';
-        } catch (e) { alert("Errore generazione schema."); }
+        } catch (e) { alert("Errore generazione schema:\n" + (e?.message || e)); }
         finally { loadingProcess.style.display = 'none'; }
     });
 
@@ -876,7 +891,7 @@ Formato JSON rigoroso:
             mapContainer.style.display = 'block';
         } catch (e) {
             console.error(e);
-            alert("Errore durante la generazione della mappa concettuale strutturata.");
+            alert("Errore durante la generazione della mappa concettuale strutturata:\n" + (e?.message || e));
         } finally {
             loadingProcess.style.display = 'none';
         }
