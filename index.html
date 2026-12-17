@@ -9,160 +9,37 @@
     <!-- html2pdf.js per esportazione PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 900px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .header-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 900px; width: 100%; box-sizing: border-box; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         h2 { color: #333; margin: 0; }
-        
         .badge-free { background-color: #6c757d; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
         .badge-pro { background-color: #ffc107; color: #333; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
-
-        .section-box {
-            background: #f9f9f9;
-            border: 1px solid #e0e0e0;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
+        .section-box { background: #f9f9f9; border: 1px solid #e0e0e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
         .section-box h3 { margin-top: 0; color: #007bff; font-size: 16px; }
-
-        .btn {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            font-size: 14px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.3s;
-            margin: 5px 0;
-            display: inline-block;
-        }
+        .btn { background-color: #4CAF50; color: white; padding: 10px 20px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.3s; margin: 5px 0; display: inline-block; }
         .btn:hover { background-color: #45a049; }
         .btn-scan { background-color: #ff9800; }
         .btn-scan:hover { background-color: #e68900; }
-        
-        .btn-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-        .btn-action-main {
-            flex: 1;
-            padding: 12px;
-            font-size: 14px;
-            border-radius: 6px;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-weight: 600;
-            transition: opacity 0.2s;
-            position: relative;
-        }
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .btn-action-main { flex: 1; padding: 12px; font-size: 14px; border-radius: 6px; border: none; color: white; cursor: pointer; font-weight: 600; transition: opacity 0.2s; position: relative; }
         .btn-summarize { background-color: #007bff; }
         .btn-summarize:hover { background-color: #0056b3; }
-        
         .btn-pro-locked { background-color: #e0e0e0; color: #888; cursor: not-allowed; }
         .btn-pro-active { background-color: #6f42c1; cursor: pointer; }
         .btn-pro-active:hover { background-color: #593196; }
-
-        .pro-tag {
-            background: #ff4757;
-            color: white;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            font-weight: bold;
-        }
-
-        .btn-action {
-            background-color: #6c757d;
-            padding: 8px 16px;
-            font-size: 13px;
-            margin-right: 8px;
-        }
+        .pro-tag { background: #ff4757; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; position: absolute; top: -6px; right: -6px; font-weight: bold; }
+        .btn-action { background-color: #6c757d; padding: 8px 16px; font-size: 13px; margin-right: 8px; }
         .btn-copy { background-color: #17a2b8; }
         .btn-pdf { background-color: #dc3545; }
-
         input[type="file"] { display: none; }
-        
-        #preview {
-            max-width: 100%;
-            max-height: 150px;
-            margin: 10px auto;
-            border-radius: 6px;
-            display: block;
-        }
-
-        textarea {
-            width: 100%;
-            height: 120px;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-family: inherit;
-            font-size: 14px;
-            box-sizing: border-box;
-            resize: vertical;
-        }
+        #preview { max-width: 100%; max-height: 150px; margin: 10px auto; border-radius: 6px; display: block; }
+        textarea { width: 100%; height: 120px; padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; box-sizing: border-box; resize: vertical; }
         textarea:focus { outline: none; border-color: #007bff; }
-
-        .loading {
-            margin-top: 10px;
-            color: #666;
-            font-style: italic;
-            font-size: 14px;
-            display: none;
-            text-align: center;
-        }
-
-        .result-box {
-            background: #eef6ff;
-            border: 1px solid #b6d4fe;
-            padding: 15px;
-            border-radius: 6px;
-            margin-top: 20px;
-            color: #333;
-        }
+        .loading { margin-top: 10px; color: #666; font-style: italic; font-size: 14px; display: none; text-align: center; }
+        .result-box { background: #eef6ff; border: 1px solid #b6d4fe; padding: 15px; border-radius: 6px; margin-top: 20px; color: #333; }
         .result-box h4 { margin: 0 0 10px 0; color: #004085; }
-
-        .action-bar {
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 1px dashed #b6d4fe;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
+        .action-bar { margin-top: 15px; padding-top: 10px; border-top: 1px dashed #b6d4fe; display: flex; gap: 10px; flex-wrap: wrap; }
         .map-root { display: flex; flex-direction: column; align-items: center; gap: 15px; }
         .map-main-node { background: #17a2b8; color: white; padding: 12px 20px; border-radius: 8px; font-weight: bold; font-size: 16px; text-align: center; width: 100%; box-sizing: border-box;}
         .map-branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; }
@@ -170,89 +47,30 @@
         .map-branch-title { color: #0c5460; font-weight: bold; font-size: 14px; border-bottom: 2px solid #bee5eb; padding-bottom: 5px; margin-bottom: 8px; text-align: center; }
         .map-subnodes { list-style-type: none; padding-left: 0; margin: 0; }
         .map-subnodes li { background: white; border: 1px solid #e0e0e0; border-radius: 4px; padding: 6px 10px; margin-bottom: 6px; font-size: 13px; color: #333; }
-
-        #svgMapContainer {
-            background: #ffffff;
-            border: 1px solid #ce93d8;
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 15px;
-            overflow-x: auto;
-            text-align: center;
-        }
+        #svgMapContainer { background: #ffffff; border: 1px solid #ce93d8; border-radius: 8px; padding: 10px; margin-top: 15px; overflow-x: auto; text-align: center; }
         svg { max-width: 100%; height: auto; }
-
-        .node-text-box {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            width: 100%;
-            height: 100%;
-            padding: 4px;
-            box-sizing: border-box;
-            word-break: break-word;
-            overflow: hidden;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            line-height: 1.15;
-        }
+        .node-text-box { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; height: 100%; padding: 4px; box-sizing: border-box; word-break: break-word; overflow: hidden; font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.15; }
 
         /* MODALE UPGRADE PRO & PAGAMENTO */
-        #upgradeModal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 480px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-            position: relative;
-            box-sizing: border-box;
-        }
+        #upgradeModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; max-height: 90vh; overflow-y: auto; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: relative; box-sizing: border-box; }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 28px; color: #333; cursor: pointer; font-weight: bold; background: #eee; width: 36px; height: 36px; line-height: 32px; border-radius: 50%; border: none; }
         .close-btn:hover { color: #dc3545; background: #ddd; }
-
         .modal-content h3 { color: #6f42c1; margin-top: 0; }
         .price-tag { font-size: 24px; font-weight: bold; color: #28a745; margin: 10px 0; }
-        
         .btn-crypto { background: #f7931a; color: white; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; width: 100%; margin: 6px 0; }
         .btn-crypto:hover { background: #e08213; }
         .btn-secondary { background: #6c757d; color: #fff; border: none; }
         .btn-secondary:hover { background: #5a6268; }
         .btn-code { background: #6f42c1; color: white; }
         .btn-code:hover { background: #593196; }
-
         #options-container, #payment-details, #activation-section, #code-input-section { display: none; margin-top: 15px; text-align: left; }
         .crypto-address { background: #f8f9fa; padding: 10px; border-radius: 6px; font-family: monospace; word-break: break-all; margin: 10px 0; border: 1px solid #ccc; color: #0056b3; font-size: 12px; }
         #status { margin-top: 10px; font-weight: bold; color: #e08213; font-size: 13px; text-align: center; }
-
-        .auth-input {
-            width: 100%;
-            padding: 10px;
-            font-size: 15px;
-            text-align: center;
-            letter-spacing: 2px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            margin: 10px 0;
-        }
+        .auth-input { width: 100%; padding: 10px; font-size: 15px; text-align: center; letter-spacing: 2px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; margin: 10px 0; }
         .warning-text { font-size: 12px; color: #dc3545; margin-top: 4px; line-height: 1.4; }
-
         #onramp-frame { width: 100%; height: 380px; border: none; border-radius: 8px; margin-top: 10px; }
     </style>
-    <script src="config.js"></script>
 </head>
 <body>
 
@@ -284,13 +102,13 @@
         <div class="section-box" style="background: #fff;">
             <h3>📝 Testo di Origine (Modificabile)</h3>
             <textarea id="editableText" placeholder="Testo scannerizzato o incollato qui..."></textarea>
-            
+
             <div class="btn-group">
                 <button id="summarizeBtn" class="btn-action-main btn-summarize">✨ Riassunto</button>
                 <button id="schemaBtn" class="btn-action-main btn-pro-locked">📋 Schema <span class="pro-tag">PRO</span></button>
                 <button id="mapBtn" class="btn-action-main btn-pro-locked">🗺️ Mappa <span class="pro-tag">PRO</span></button>
             </div>
-            
+
             <div id="loadingProcess" class="loading">L'IA sta elaborando la richiesta... 🤖</div>
         </div>
 
@@ -328,17 +146,14 @@
             <div class="price-tag">€2,99 <span style="font-size: 14px; color: #666;">/ mese</span></div>
             <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Sblocca schemi e mappe concettuali avanzate.</p>
 
-            <!-- TASTO PRINCIPALE ACQUISTA -->
             <button id="main-buy-btn" class="btn-crypto" onclick="apriOpzioni()">Acquista PRO a 2.99€</button>
 
-            <!-- MENU OPZIONI DI PAGAMENTO + INSERISCI CODICE -->
             <div id="options-container">
                 <button class="btn-crypto" onclick="inviaInBtc()">Paga ora in BTC</button>
                 <button class="btn-crypto btn-secondary" onclick="apriWidgetCompra()">Non ho BTC (Compra al volo)</button>
                 <button class="btn-crypto btn-code" onclick="mostraSezioneCodiceDiretto()">Ho già un codice a 15 cifre</button>
             </div>
 
-            <!-- SEZIONE INSERIMENTO DIRETTO CODICE PRO -->
             <div id="code-input-section">
                 <h4 style="color: #6f42c1; margin: 5px 0;">Inserisci Codice Pro</h4>
                 <p style="font-size: 13px;">Digita il tuo codice di attivazione:</p>
@@ -347,7 +162,6 @@
                 <button class="btn-crypto btn-code" id="verify-direct-code-btn" style="margin-top: 10px;" onclick="verificaCodiceDiretto()" disabled>Verifica e Attiva PRO</button>
             </div>
 
-            <!-- DETTAGLI PAGAMENTO IN BITCOIN -->
             <div id="payment-details">
                 <p style="font-size: 13px; margin-bottom: 3px;">Invia l'importo esatto in BTC all'indirizzo:</p>
                 <div class="crypto-address">bc1q7tv6tw732q2q30fqk9wwqw8u39d3nenjmhkv65</div>
@@ -355,7 +169,6 @@
                 <div id="status">In attesa della transazione sulla Blockchain...</div>
             </div>
 
-            <!-- SEZIONE ATTIVAZIONE CODICE DOPO PAGAMENTO BLOCKCHAIN -->
             <div id="activation-section">
                 <h4 style="color: #28a745; margin: 5px 0;">Pagamento Rilevato!</h4>
                 <p style="font-size: 13px;">Inserisci il tuo codice (minimo 15 caratteri) per registrare l'attivazione:</p>
@@ -364,7 +177,6 @@
                 <button class="btn-crypto" id="submit-code-btn" style="margin-top: 10px;" onclick="verificaESalvaCodice()" disabled>Registra Codice Pro</button>
             </div>
 
-            <!-- IFRAME WIDGET DI ACQUISTO (Changelly) -->
             <iframe id="onramp-frame" src="" style="display:none;"></iframe>
 
             <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
@@ -374,65 +186,64 @@
     </div>
 
 <script>
-    const GOOGLE_API_KEY = "AQ.Ab8RN6J14U--3_pwKl9xBGhls4l_EmfwUjg69nL2XuK6V7jDkw";
-    
+    const GOOGLE_API_KEY = "AQ.Ab8RN6ICoSmNuHiNDVPtMYfHSBwr-U_Yozq-wf8zJt1b_TqP3Q";
+
     // --- CONFIGURAZIONE PAGAMENTO E API ---
     const MY_ADDRESS = "bc1q7tv6tw732q2q30fqk9wwqw8u39d3nenjmhkv65";
     const EUR_PRICE = 2.99;
+    const PAY_TOLERANCE = 0.85; // accetta fino al 15% in meno (commissioni/oscillazioni)
     const API_ENDPOINT = "https://api.npoint.io/9fc401366189bee3cc82";
+    const PRO_STORAGE_KEY = "smartStudyProCode";
+    const NS = "http://www.w3.org/2000/svg";
+
     let checkInterval = null;
-    
+    let baselineTxids = new Set();
+    let minSats = null;
     let selectedFile = null;
     let isPro = false;
 
-    const fileInput = document.getElementById('fileInput');
-    const preview = document.getElementById('preview');
-    const scanBtn = document.getElementById('scanBtn');
-    const loadingOCR = document.getElementById('loadingOCR');
-    const pasteImgBtn = document.getElementById('pasteImgBtn');
-    const editableText = document.getElementById('editableText');
-    const summarizeBtn = document.getElementById('summarizeBtn');
-    const schemaBtn = document.getElementById('schemaBtn');
-    const mapBtn = document.getElementById('mapBtn');
-    const loadingProcess = document.getElementById('loadingProcess');
-    
-    const summaryContainer = document.getElementById('summaryContainer');
-    const outputSummary = document.getElementById('outputSummary');
-    const copyBtn = document.getElementById('copyBtn');
-    const pdfBtn = document.getElementById('pdfBtn');
+    const $ = id => document.getElementById(id);
+    const fileInput = $('fileInput'), preview = $('preview'), scanBtn = $('scanBtn'), loadingOCR = $('loadingOCR');
+    const pasteImgBtn = $('pasteImgBtn'), editableText = $('editableText');
+    const summarizeBtn = $('summarizeBtn'), schemaBtn = $('schemaBtn'), mapBtn = $('mapBtn'), loadingProcess = $('loadingProcess');
+    const summaryContainer = $('summaryContainer'), outputSummary = $('outputSummary'), copyBtn = $('copyBtn'), pdfBtn = $('pdfBtn');
+    const schemaContainer = $('schemaContainer'), schemaPreviewContainer = $('schemaPreviewContainer'), downloadSchemaPdfBtn = $('downloadSchemaPdfBtn');
+    const mapContainer = $('mapContainer'), svgMapContainer = $('svgMapContainer'), downloadMapPdfBtn = $('downloadMapPdfBtn');
+    const userPlanBadge = $('userPlanBadge'), togglePlanBtn = $('togglePlanBtn'), upgradeModal = $('upgradeModal');
 
-    const schemaContainer = document.getElementById('schemaContainer');
-    const schemaPreviewContainer = document.getElementById('schemaPreviewContainer');
-    const downloadSchemaPdfBtn = document.getElementById('downloadSchemaPdfBtn');
+    // Sicurezza: l'output dell'IA non va mai inserito nell'HTML senza escape
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    const mapContainer = document.getElementById('mapContainer');
-    const svgMapContainer = document.getElementById('svgMapContainer');
-    const downloadMapPdfBtn = document.getElementById('downloadMapPdfBtn');
-
-    const userPlanBadge = document.getElementById('userPlanBadge');
-    const togglePlanBtn = document.getElementById('togglePlanBtn');
-    const upgradeModal = document.getElementById('upgradeModal');
+    const store = {
+        get() { try { return localStorage.getItem(PRO_STORAGE_KEY); } catch (e) { return null; } },
+        set(v) { try { localStorage.setItem(PRO_STORAGE_KEY, v); } catch (e) {} },
+        del() { try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (e) {} }
+    };
 
     function updatePlanUI() {
         if (isPro) {
             userPlanBadge.textContent = "Piano PRO 🚀";
             userPlanBadge.className = "badge-pro";
             togglePlanBtn.textContent = "Disattiva PRO";
-            
             schemaBtn.className = "btn-action-main btn-pro-active";
             mapBtn.className = "btn-action-main btn-pro-active";
-            if(schemaBtn.querySelector('.pro-tag')) schemaBtn.querySelector('.pro-tag').style.display = 'none';
-            if(mapBtn.querySelector('.pro-tag')) mapBtn.querySelector('.pro-tag').style.display = 'none';
         } else {
             userPlanBadge.textContent = "Piano FREE";
             userPlanBadge.className = "badge-free";
             togglePlanBtn.textContent = "Passa a PRO";
-            
             schemaBtn.className = "btn-action-main btn-pro-locked";
             mapBtn.className = "btn-action-main btn-pro-locked";
-            if(schemaBtn.querySelector('.pro-tag')) schemaBtn.querySelector('.pro-tag').style.display = 'inline';
-            if(mapBtn.querySelector('.pro-tag')) mapBtn.querySelector('.pro-tag').style.display = 'inline';
         }
+        [schemaBtn, mapBtn].forEach(b => {
+            const tag = b.querySelector('.pro-tag');
+            if (tag) tag.style.display = isPro ? 'none' : 'inline';
+        });
+    }
+
+    function attivaPro(codice) {
+        isPro = true;
+        store.set(codice);
+        updatePlanUI();
     }
 
     togglePlanBtn.addEventListener('click', () => {
@@ -440,225 +251,223 @@
             upgradeModal.style.display = 'flex';
         } else {
             isPro = false;
+            store.del();
             updatePlanUI();
             alert("Sei tornato al piano Free.");
         }
     });
 
+    function resetBtn(id, testo, attivo) {
+        const b = $(id);
+        b.innerText = testo;
+        b.disabled = !attivo;
+        b.style.opacity = attivo ? "1" : "";
+    }
+
     function chiudiModalUpgrade() {
         upgradeModal.style.display = 'none';
-        if (checkInterval) {
-            clearInterval(checkInterval);
-            checkInterval = null;
-        }
-        document.getElementById('main-buy-btn').style.display = 'block';
-        document.getElementById('options-container').style.display = 'none';
-        document.getElementById('payment-details').style.display = 'none';
-        document.getElementById('activation-section').style.display = 'none';
-        document.getElementById('code-input-section').style.display = 'none';
-        document.getElementById('onramp-frame').style.display = 'none';
-        document.getElementById('onramp-frame').src = '';
-        document.getElementById('direct-code-input').value = '';
+        if (checkInterval) { clearInterval(checkInterval); checkInterval = null; }
+        $('main-buy-btn').style.display = 'block';
+        ['options-container', 'payment-details', 'activation-section', 'code-input-section', 'onramp-frame'].forEach(id => $(id).style.display = 'none');
+        $('onramp-frame').src = '';
+        $('direct-code-input').value = '';
+        $('direct-input-error').innerText = '';
+        $('pro-code-input').value = '';
+        $('input-error').innerText = '';
+        $('btc-val').innerText = 'Calcolo in corso...';
+        $('status').innerText = 'In attesa della transazione sulla Blockchain...';
+        resetBtn('verify-direct-code-btn', 'Verifica e Attiva PRO', false);
+        resetBtn('submit-code-btn', 'Registra Codice Pro', false);
     }
 
     function apriOpzioni() {
-        document.getElementById('main-buy-btn').style.display = 'none';
-        document.getElementById('options-container').style.display = 'block';
+        $('main-buy-btn').style.display = 'none';
+        $('options-container').style.display = 'block';
     }
 
     function mostraSezioneCodiceDiretto() {
-        document.getElementById('options-container').style.display = 'none';
-        document.getElementById('code-input-section').style.display = 'block';
+        $('options-container').style.display = 'none';
+        $('code-input-section').style.display = 'block';
     }
 
-    function validaLunghezzaDiretta() {
-        const val = document.getElementById('direct-code-input').value;
-        const errDiv = document.getElementById('direct-input-error');
-        const btn = document.getElementById('verify-direct-code-btn');
+    function validaCampo(inputId, errId, btnId) {
+        const val = $(inputId).value;
+        const ok = val.length >= 15;
+        $(errId).innerText = ok ? "" : `Mancano ancora ${15 - val.length} caratteri (minimo 15).`;
+        $(btnId).disabled = !ok;
+        $(btnId).style.opacity = ok ? "1" : "0.5";
+    }
+    const validaLunghezzaDiretta = () => validaCampo('direct-code-input', 'direct-input-error', 'verify-direct-code-btn');
+    const validaLunghezza = () => validaCampo('pro-code-input', 'input-error', 'submit-code-btn');
 
-        if (val.length < 15) {
-            errDiv.innerText = `Mancano ancora ${15 - val.length} caratteri (minimo 15).`;
-            btn.disabled = true;
-            btn.style.opacity = "0.5";
-        } else {
-            errDiv.innerText = "";
-            btn.disabled = false;
-            btn.style.opacity = "1";
-        }
+    // --- Database codici (npoint) ---
+    async function leggiCodici() {
+        const r = await fetch(API_ENDPOINT, { cache: 'no-store' });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const data = await r.json();
+        const items = Array.isArray(data) ? data : (data.codes || data.items || []);
+        return { data, items };
+    }
+    const haCodice = (items, c) => items.some(i => i && (i.Name === c || i.name === c || i.code === c));
+
+    // npoint sostituisce l'intero documento a ogni POST: si rimanda l'elenco completo + il nuovo codice
+    async function registraCodice(data, codice) {
+        const voce = { Name: codice, createdAt: new Date().toISOString() };
+        let body;
+        if (Array.isArray(data)) body = [...data, voce];
+        else if (data && Array.isArray(data.items)) body = { ...data, items: [...data.items, voce] };
+        else if (data && typeof data === 'object') body = { ...data, codes: [...(data.codes || []), voce] };
+        else body = [voce];
+        const r = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
     }
 
     async function verificaCodiceDiretto() {
-        const inserito = document.getElementById('direct-code-input').value.trim();
-        const btn = document.getElementById('verify-direct-code-btn');
-
-        btn.innerText = "Verifica...";
-        btn.disabled = true;
-
+        const inserito = $('direct-code-input').value.trim();
+        resetBtn('verify-direct-code-btn', 'Verifica...', false);
         try {
-            const response = await fetch(API_ENDPOINT);
-            const data = await response.json();
-            const items = Array.isArray(data) ? data : (data.codes || data.items || []);
-
-            const trovato = items.some(item => 
-                (item.Name && item.Name === inserito) || 
-                (item.name && item.name === inserito) || 
-                (item.code && item.code === inserito)
-            );
-
-            if (trovato) {
-                isPro = true;
-                updatePlanUI();
+            const { items } = await leggiCodici();
+            if (haCodice(items, inserito)) {
+                attivaPro(inserito);
                 chiudiModalUpgrade();
                 alert("🎉 Codice verificato! Versione PRO attivata.");
             } else {
                 alert("Codice errato o non trovato nel database.");
-                btn.innerText = "Verifica e Attiva PRO";
-                btn.disabled = false;
+                resetBtn('verify-direct-code-btn', 'Verifica e Attiva PRO', true);
             }
         } catch (e) {
             console.error("Errore di connessione:", e);
             alert("Errore di connessione con il server.");
-            btn.innerText = "Verifica e Attiva PRO";
-            btn.disabled = false;
+            resetBtn('verify-direct-code-btn', 'Verifica e Attiva PRO', true);
         }
+    }
+
+    // --- Pagamento BTC ---
+    async function preparaPagamento() {
+        baselineTxids = new Set();
+        minSats = null;
+        try {
+            const r = await fetch(`https://mempool.space/api/address/${MY_ADDRESS}/txs`);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            baselineTxids = new Set((await r.json()).map(t => t.txid));
+        } catch (e) {
+            $('status').innerText = "Impossibile contattare la blockchain. Chiudi e riprova.";
+            return false;
+        }
+        try {
+            const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur');
+            const data = await r.json();
+            const btc = EUR_PRICE / data.bitcoin.eur;
+            minSats = Math.floor(btc * 1e8 * PAY_TOLERANCE);
+            $('btc-val').innerText = btc.toFixed(8) + " BTC";
+        } catch (e) {
+            $('btc-val').innerText = "~ 2.99 € in BTC";
+        }
+        return true;
+    }
+
+    function avviaControlloPagamento() {
+        if (!checkInterval) checkInterval = setInterval(verificaPagamentoBlockchain, 5000);
     }
 
     async function inviaInBtc() {
-        document.getElementById('options-container').style.display = 'none';
-        document.getElementById('payment-details').style.display = 'block';
-
-        try {
-            const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur');
-            const data = await res.json();
-            const btcPriceInEur = data.bitcoin.eur;
-            const btcExpected = (EUR_PRICE / btcPriceInEur).toFixed(8);
-            document.getElementById('btc-val').innerText = btcExpected + " BTC";
-        } catch(e) {
-            document.getElementById('btc-val').innerText = "~ 2.99 € in BTC";
-        }
-
-        if (!checkInterval) {
-            checkInterval = setInterval(verificaPagamentoBlockchain, 5000);
-        }
+        $('options-container').style.display = 'none';
+        $('payment-details').style.display = 'block';
+        if (await preparaPagamento()) avviaControlloPagamento();
     }
 
-    function apriWidgetCompra() {
-        document.getElementById('options-container').style.display = 'none';
+    async function apriWidgetCompra() {
+        $('options-container').style.display = 'none';
         const widgetUrl = `https://widget.changelly.com?from=eur&to=btc&amount=3&address=${MY_ADDRESS}&theme=dark`;
-        const iframe = document.getElementById('onramp-frame');
+        const iframe = $('onramp-frame');
         iframe.src = widgetUrl;
         iframe.style.display = 'block';
+        // Prima il widget non avviava alcun controllo: il pagamento non veniva mai rilevato
+        if (await preparaPagamento()) avviaControlloPagamento();
     }
 
+    // Rileva solo transazioni NUOVE (non presenti all'apertura) che accreditano l'importo atteso
     async function verificaPagamentoBlockchain() {
         try {
             const res = await fetch(`https://mempool.space/api/address/${MY_ADDRESS}/txs`);
+            if (!res.ok) return;
             const txs = await res.json();
-
-            if (txs && txs.length > 0) {
+            const pagato = txs.some(tx => {
+                if (baselineTxids.has(tx.txid)) return false;
+                const sats = (tx.vout || []).filter(o => o.scriptpubkey_address === MY_ADDRESS).reduce((s, o) => s + o.value, 0);
+                return sats >= (minSats || 1);
+            });
+            if (pagato) {
                 clearInterval(checkInterval);
                 checkInterval = null;
-                document.getElementById('payment-details').style.display = 'none';
-                document.getElementById('activation-section').style.display = 'block';
+                $('payment-details').style.display = 'none';
+                $('onramp-frame').style.display = 'none';
+                $('onramp-frame').src = '';
+                $('activation-section').style.display = 'block';
             }
         } catch (e) {
             console.error("Errore verifica blockchain:", e);
         }
     }
 
-    function validaLunghezza() {
-        const val = document.getElementById('pro-code-input').value;
-        const errDiv = document.getElementById('input-error');
-        const btn = document.getElementById('submit-code-btn');
-
-        if (val.length < 15) {
-            errDiv.innerText = `Mancano ancora ${15 - val.length} caratteri (minimo 15).`;
-            btn.disabled = true;
-            btn.style.opacity = "0.5";
-        } else {
-            errDiv.innerText = "";
-            btn.disabled = false;
-            btn.style.opacity = "1";
-        }
-    }
-
     async function verificaESalvaCodice() {
-        const inserito = document.getElementById('pro-code-input').value.trim();
-        const btn = document.getElementById('submit-code-btn');
-
-        btn.innerText = "Verifica in corso...";
-        btn.disabled = true;
-
+        const inserito = $('pro-code-input').value.trim();
+        resetBtn('submit-code-btn', 'Verifica in corso...', false);
         try {
-            const response = await fetch(API_ENDPOINT);
-            const data = await response.json();
-
-            const items = Array.isArray(data) ? data : (data.codes || data.items || []);
-
-            const esisteGia = items.some(item => 
-                (item.Name && item.Name === inserito) || 
-                (item.name && item.name === inserito) || 
-                (item.code && item.code === inserito)
-            );
-
-            if (esisteGia) {
+            const { data, items } = await leggiCodici();
+            if (haCodice(items, inserito)) {
                 alert("Questo codice risulta già registrato o utilizzato.");
-                btn.innerText = "Registra Codice Pro";
-                btn.disabled = false;
-            } else {
-                try {
-                    await fetch(API_ENDPOINT, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ Name: inserito, createdAt: new Date().toISOString() })
-                    });
-                } catch(postErr) {
-                    console.log("Post non supportato o limitato dal server JSON, procediamo comunque.");
-                }
-
-                isPro = true;
-                updatePlanUI();
-                chiudiModalUpgrade();
-                alert("🎉 Codice registrato con successo! Versione PRO attivata.");
+                resetBtn('submit-code-btn', 'Registra Codice Pro', true);
+                return;
             }
-        } catch (e) {
-            console.error("Errore di connessione all'API:", e);
-            isPro = true;
-            updatePlanUI();
+            await registraCodice(data, inserito);
+            attivaPro(inserito);
             chiudiModalUpgrade();
-            alert("Versione PRO attivata con successo!");
+            alert("🎉 Codice registrato con successo! Versione PRO attivata.");
+        } catch (e) {
+            // Prima, in caso di errore, il PRO veniva attivato comunque
+            console.error("Errore di connessione all'API:", e);
+            alert("Errore di connessione al server: il codice non è stato registrato. Riprova.");
+            resetBtn('submit-code-btn', 'Registra Codice Pro', true);
         }
     }
 
-    fileInput.addEventListener('change', (e) => {
-        selectedFile = e.target.files[0];
-        if (!selectedFile) return;
-        preview.src = URL.createObjectURL(selectedFile);
+    // --- OCR ---
+    function mostraAnteprima(blob) {
+        if (preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);
+        const u = URL.createObjectURL(blob);
+        preview.dataset.url = u;
+        preview.src = u;
         preview.style.display = 'block';
-        scanBtn.style.display = 'inline-block';
-    });
+    }
 
-    scanBtn.addEventListener('click', async () => {
-        if (!selectedFile) return;
+    async function eseguiOCR(blob) {
         loadingOCR.style.display = 'block';
         scanBtn.disabled = true;
         try {
-            const result = await Tesseract.recognize(selectedFile, 'ita+eng');
-            editableText.value = result.data.text.trim() || "Nessun testo trovato.";
-        } catch (err) { alert("Errore OCR."); }
+            const result = await Tesseract.recognize(blob, 'ita+eng');
+            const t = result.data.text.trim();
+            if (t) editableText.value = t;
+            else alert("Nessun testo trovato nell'immagine.");
+        } catch (err) { console.error(err); alert("Errore OCR."); }
         finally { loadingOCR.style.display = 'none'; scanBtn.disabled = false; }
+    }
+
+    fileInput.addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        selectedFile = f;
+        mostraAnteprima(f);
+        scanBtn.style.display = 'inline-block';
+        e.target.value = ''; // permette di riselezionare lo stesso file
     });
 
-    async function handleImageBlob(blob) {
+    scanBtn.addEventListener('click', () => { if (selectedFile) eseguiOCR(selectedFile); });
+
+    function handleImageBlob(blob) {
         selectedFile = blob;
-        preview.src = URL.createObjectURL(blob);
-        preview.style.display = 'block';
-        loadingOCR.style.display = 'block';
-        try {
-            const result = await Tesseract.recognize(blob, 'ita+eng');
-            editableText.value = result.data.text.trim();
-        } catch (err) { console.error(err); }
-        finally { loadingOCR.style.display = 'none'; }
+        mostraAnteprima(blob);
+        return eseguiOCR(blob);
     }
 
     pasteImgBtn.addEventListener('click', async () => {
@@ -677,7 +486,8 @@
     });
 
     window.addEventListener('paste', (e) => {
-        const items = e.clipboardData.items;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
         for (let i = 0; i < items.length; i++) {
             if (items[i].type.indexOf('image') !== -1) {
                 handleImageBlob(items[i].getAsFile());
@@ -686,29 +496,32 @@
         }
     });
 
-    async function fetchModelResponse(systemPrompt, userPrompt) {
-        const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+    // --- IA (Gemini) ---
+    async function fetchModelResponse(systemPrompt, userPrompt, json = false) {
+        const models = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
         const errors = [];
 
         for (const model of models) {
             try {
+                const generationConfig = { temperature: 0.1 };
+                if (json) generationConfig.responseMimeType = "application/json";
                 const res = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GOOGLE_API_KEY)}`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
                     {
                         method: "POST",
-                        headers: { "Content-Type": "application/json" },
+                        headers: { "Content-Type": "application/json", "x-goog-api-key": GOOGLE_API_KEY },
                         body: JSON.stringify({
                             systemInstruction: { parts: [{ text: systemPrompt }] },
                             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                            generationConfig: { temperature: 0.1 }
+                            generationConfig
                         })
                     }
                 );
                 const data = await res.json().catch(() => ({}));
                 if (res.ok) {
-                    const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const out = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
                     if (out) return out;
-                    errors.push(`${model}: risposta vuota o senza testo`);
+                    errors.push(`${model}: risposta vuota${data?.promptFeedback?.blockReason ? " (" + data.promptFeedback.blockReason + ")" : ""}`);
                 } else {
                     const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
                     errors.push(`${model} [${res.status}]: ${msg}`);
@@ -717,8 +530,13 @@
                 errors.push(`${model} [Errore]: ${err?.message || String(err)}`);
             }
         }
-
         throw new Error(errors.join("\n"));
+    }
+
+    function parseJson(s) {
+        const a = s.indexOf('{'), b = s.lastIndexOf('}');
+        if (a < 0 || b < a) throw new Error("Risposta dell'IA non valida (JSON mancante).");
+        return JSON.parse(s.slice(a, b + 1));
     }
 
     function hideAllContainers() {
@@ -727,45 +545,50 @@
         mapContainer.style.display = 'none';
     }
 
+    function setBusy(busy) {
+        loadingProcess.style.display = busy ? 'block' : 'none';
+        [summarizeBtn, schemaBtn, mapBtn].forEach(b => b.disabled = busy);
+        if (busy) hideAllContainers();
+    }
+
     summarizeBtn.addEventListener('click', async () => {
         const text = editableText.value.trim();
         if (!text) { alert("Inserisci del testo!"); return; }
-        loadingProcess.style.display = 'block'; hideAllContainers();
+        setBusy(true);
         try {
             const res = await fetchModelResponse("Sei un assistente accademico. Crea un riassunto sintetico, non puoi usare più della metà dei token inviati. È obbligatorio limitare l'uso di caratteri speciali, puoi usare solo segni di punteggiatura e virgolette ma non segni strani che possano rendere meno comprensibile il riassunto.", `Riassumi:\n\n${text}`);
             outputSummary.textContent = res;
             summaryContainer.style.display = 'block';
         } catch (e) { alert("Errore riassunto:\n" + (e?.message || e)); }
-        finally { loadingProcess.style.display = 'none'; }
+        finally { setBusy(false); }
     });
 
     schemaBtn.addEventListener('click', async () => {
         if (!isPro) { upgradeModal.style.display = 'flex'; return; }
-
         const text = editableText.value.trim();
         if (!text) { alert("Inserisci del testo!"); return; }
-        loadingProcess.style.display = 'block'; hideAllContainers();
-        
+        setBusy(true);
+
         const prompt = `Estrai uno schema in formato JSON puro (senza markdown):\n{\n  "titolo": "Titolo",\n  "rami": [\n    {\n      "categoria": "Area",\n      "punti": ["punto 1", "punto 2"]\n    }\n  ]\n}`;
         try {
-            let jsonStr = await fetchModelResponse("Sei un estrattore JSON.", `${prompt}\n\nTesto:\n${text}`);
-            jsonStr = jsonStr.replace(/```json/gi, '').replace(/```/g, '').trim();
-            const data = JSON.parse(jsonStr);
+            const data = parseJson(await fetchModelResponse("Sei un estrattore JSON.", `${prompt}\n\nTesto:\n${text}`, true));
+            if (!Array.isArray(data.rami) || !data.rami.length) throw new Error("Lo schema generato non contiene rami.");
 
-            let html = `<div class="map-root"><div class="map-main-node">📌 ${data.titolo}</div><div class="map-branches">`;
+            let html = `<div class="map-root"><div class="map-main-node">📌 ${esc(data.titolo)}</div><div class="map-branches">`;
             data.rami.forEach(r => {
-                html += `<div class="map-branch-card"><div class="map-branch-title">${r.categoria}</div><ul class="map-subnodes">`;
-                r.punti.forEach(p => html += `<li>🔹 ${p}</li>`);
+                html += `<div class="map-branch-card"><div class="map-branch-title">${esc(r.categoria)}</div><ul class="map-subnodes">`;
+                (Array.isArray(r.punti) ? r.punti : []).forEach(p => html += `<li>🔹 ${esc(p)}</li>`);
                 html += `</ul></div>`;
             });
             html += `</div></div>`;
             schemaPreviewContainer.innerHTML = html;
             schemaContainer.style.display = 'block';
         } catch (e) { alert("Errore generazione schema:\n" + (e?.message || e)); }
-        finally { loadingProcess.style.display = 'none'; }
+        finally { setBusy(false); }
     });
 
     function createNodeHTML(x, y, w, h, text, bg, border, textColor = "#333", bold = false) {
+        text = String(text ?? '');
         let fontSize = 11;
         if (text.length > 50) fontSize = 9;
         if (text.length > 100) fontSize = 8;
@@ -774,7 +597,7 @@
             <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
             <foreignObject x="${x}" y="${y}" width="${w}" height="${h}">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="node-text-box" style="color: ${textColor}; font-size: ${fontSize}px; font-weight: ${bold ? 'bold' : 'normal'};">
-                    ${text}
+                    ${esc(text)}
                 </div>
             </foreignObject>
         `;
@@ -782,10 +605,9 @@
 
     mapBtn.addEventListener('click', async () => {
         if (!isPro) { upgradeModal.style.display = 'flex'; return; }
-
         const text = editableText.value.trim();
         if (!text) { alert("Inserisci del testo!"); return; }
-        loadingProcess.style.display = 'block'; hideAllContainers();
+        setBusy(true);
 
         const prompt = `Crea una mappa concettuale gerarchica e relazionale in formato JSON puro (senza markdown).
 La struttura deve avere un nodo centrale principale e un array di "rami". Ciascun ramo ha una categoria e una lista di "sotto_concetti".
@@ -800,87 +622,84 @@ Formato JSON rigoroso:
     }
   ]
 }`;
-        
-        try {
-            let jsonStr = await fetchModelResponse("Sei un esperto di mappe concettuali strutturate ad albero.", `${prompt}\n\nTesto:\n${text}`);
-            jsonStr = jsonStr.replace(/```json/gi, '').replace(/```/g, '').trim();
-            const mapData = JSON.parse(jsonStr);
 
-            let rami = mapData.rami || [];
-            let totalRami = rami.length;
+        try {
+            const mapData = parseJson(await fetchModelResponse("Sei un esperto di mappe concettuali strutturate ad albero.", `${prompt}\n\nTesto:\n${text}`, true));
+            const rami = Array.isArray(mapData.rami) ? mapData.rami : [];
+            const totalRami = rami.length;
+            if (!totalRami) throw new Error("La mappa generata non contiene rami.");
 
             let maxSubNodi = 1;
             rami.forEach(r => {
-                if (r.sotto_concetti && r.sotto_concetti.length > maxSubNodi) {
-                    maxSubNodi = r.sotto_concetti.length;
-                }
+                if (Array.isArray(r.sotto_concetti) && r.sotto_concetti.length > maxSubNodi) maxSubNodi = r.sotto_concetti.length;
             });
 
-            let svgWidth = Math.max(900, totalRami * 230);
-            let svgHeight = Math.max(650, 320 + (maxSubNodi * 75));
-            let cx = svgWidth / 2;
-            let cy = 50;
+            const svgWidth = Math.max(900, totalRami * 230);
+            const svgHeight = Math.max(650, 320 + (maxSubNodi * 75));
+            const cx = svgWidth / 2;
+            const cy = 50;
 
             let svgHtml = `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" width="100%" height="${Math.min(600, svgHeight)}px" xmlns="http://www.w3.org/2000/svg">`;
             svgHtml += `<defs><marker id="arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f42c1"/></marker></defs>`;
 
-            let cW = 260, cH = 55;
+            const cW = 260, cH = 55;
             svgHtml += createNodeHTML(cx - cW/2, cy, cW, cH, mapData.centro || "Argomento", "#6f42c1", "#4a148c", "white", true);
 
-            let branchWidth = svgWidth / totalRami;
+            const branchWidth = svgWidth / totalRami;
 
             rami.forEach((ramo, index) => {
-                let rx = branchWidth * index + branchWidth / 2;
-                let ry = 200;
+                const rx = branchWidth * index + branchWidth / 2;
+                const ry = 200;
 
                 svgHtml += `<line x1="${cx}" y1="${cy + cH}" x2="${rx}" y2="${ry}" stroke="#ce93d8" stroke-width="2.5" marker-end="url(#arrow)"/>`;
-                
-                let midX = (cx + rx) / 2;
-                let midY = (cy + cH + ry) / 2;
-                let relText = ramo.relazione || "collega";
+
+                const midX = (cx + rx) / 2;
+                const midY = (cy + cH + ry) / 2;
+                const relText = esc(ramo.relazione || "collega");
                 svgHtml += `<rect x="${midX - 30}" y="${midY - 10}" width="60" height="18" rx="4" fill="white" stroke="#ce93d8" stroke-width="1"/>`;
                 svgHtml += `<text x="${midX}" y="${midY + 3}" font-size="10" fill="#4a148c" font-weight="bold" text-anchor="middle">${relText}</text>`;
 
-                let rW = 190, rH = 50;
+                const rW = 190, rH = 50;
                 svgHtml += createNodeHTML(rx - rW/2, ry, rW, rH, ramo.categoria, "#e1bee7", "#6f42c1", "#4a148c", true);
 
-                let subNodi = ramo.sotto_concetti || [];
-                let subStartY = ry + rH + 35;
-                
+                const subNodi = Array.isArray(ramo.sotto_concetti) ? ramo.sotto_concetti : [];
+                const subStartY = ry + rH + 35;
+
                 subNodi.forEach((sub, subIndex) => {
-                    let subY = subStartY + (subIndex * 70);
-                    let sW = 180, sH = 50;
-
-                    let prevBottomY = (subIndex === 0) ? (ry + rH) : (subStartY + ((subIndex - 1) * 70) + sH);
+                    const subY = subStartY + (subIndex * 70);
+                    const sW = 180, sH = 50;
+                    const prevBottomY = (subIndex === 0) ? (ry + rH) : (subStartY + ((subIndex - 1) * 70) + sH);
                     svgHtml += `<line x1="${rx}" y1="${prevBottomY}" x2="${rx}" y2="${subY}" stroke="#ce93d8" stroke-width="2" marker-end="url(#arrow)"/>`;
-
                     svgHtml += createNodeHTML(rx - sW/2, subY, sW, sH, sub, "#ffffff", "#6f42c1", "#333", false);
                 });
             });
 
             svgHtml += `</svg>`;
-
             svgMapContainer.innerHTML = svgHtml;
             mapContainer.style.display = 'block';
         } catch (e) {
             console.error(e);
             alert("Errore durante la generazione della mappa concettuale strutturata:\n" + (e?.message || e));
         } finally {
-            loadingProcess.style.display = 'none';
+            setBusy(false);
         }
     });
 
-    copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(outputSummary.textContent).then(() => {
+    // --- Copia ed esportazione PDF ---
+    copyBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(outputSummary.textContent);
             copyBtn.textContent = "✅ Copiato!";
             setTimeout(() => copyBtn.textContent = "📋 Copia", 2000);
-        });
+        } catch (e) { alert("Impossibile copiare negli appunti. Seleziona il testo e copialo a mano."); }
     });
 
     pdfBtn.addEventListener('click', () => {
         const el = document.createElement('div');
         el.style.padding = '20px';
-        el.innerHTML = `<h2>📖 Riassunto</h2><p style="white-space: pre-wrap;">${outputSummary.textContent}</p>`;
+        const h = document.createElement('h2'); h.textContent = '📖 Riassunto';
+        const p = document.createElement('p'); p.style.whiteSpace = 'pre-wrap'; p.textContent = outputSummary.textContent; // textContent: niente HTML iniettato
+        el.append(h, p);
         html2pdf().set({ margin: 15, filename: 'Riassunto.pdf' }).from(el).save();
     });
 
@@ -888,11 +707,69 @@ Formato JSON rigoroso:
         html2pdf().set({ margin: 10, filename: 'Schema.pdf', html2canvas: { scale: 2 } }).from(schemaPreviewContainer).save();
     });
 
+    // html2canvas non disegna i foreignObject: solo per il PDF li converto in <text> su una COPIA dell'SVG (a schermo non cambia nulla)
+    function mappaPerPdf() {
+        const svg = svgMapContainer.querySelector('svg');
+        if (!svg) return null;
+        const c = svg.cloneNode(true);
+        const [, , w, h] = c.getAttribute('viewBox').split(' ').map(Number);
+        c.setAttribute('width', 1000);
+        c.setAttribute('height', Math.round(1000 * h / w));
+
+        c.querySelectorAll('foreignObject').forEach(fo => {
+            const d = fo.firstElementChild;
+            const fs = parseFloat(d.style.fontSize) || 11;
+            const x = +fo.getAttribute('x'), y = +fo.getAttribute('y'), fw = +fo.getAttribute('width'), fh = +fo.getAttribute('height');
+            const maxC = Math.max(8, Math.floor((fw - 8) / (fs * 0.55)));
+            const lines = []; let cur = '';
+            d.textContent.trim().split(/\s+/).forEach(word => {
+                if (cur && (cur + ' ' + word).length > maxC) { lines.push(cur); cur = word; }
+                else cur = cur ? cur + ' ' + word : word;
+            });
+            if (cur) lines.push(cur);
+
+            const t = document.createElementNS(NS, 'text');
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('font-size', fs);
+            t.setAttribute('fill', d.style.color);
+            t.setAttribute('font-weight', d.style.fontWeight);
+            t.setAttribute('font-family', 'Segoe UI, Tahoma, sans-serif');
+            const lh = fs * 1.15, y0 = y + fh / 2 - (lines.length - 1) * lh / 2;
+            lines.forEach((l, i) => {
+                const s = document.createElementNS(NS, 'tspan');
+                s.setAttribute('x', x + fw / 2);
+                s.setAttribute('y', y0 + i * lh);
+                s.setAttribute('dominant-baseline', 'central');
+                s.textContent = l;
+                t.appendChild(s);
+            });
+            fo.replaceWith(t);
+        });
+
+        const wrap = document.createElement('div');
+        wrap.style.background = '#fff';
+        wrap.appendChild(c);
+        return wrap;
+    }
+
     downloadMapPdfBtn.addEventListener('click', () => {
-        html2pdf().set({ margin: 10, filename: 'Mappa_Strutturata.pdf', html2canvas: { scale: 2 } }).from(svgMapContainer).save();
+        const wrap = mappaPerPdf();
+        if (!wrap) return;
+        html2pdf().set({ margin: 10, filename: 'Mappa_Strutturata.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(wrap).save();
     });
 
+    // --- Avvio: ripristina il PRO salvato (ricontrollando il codice) ---
     updatePlanUI();
+    (async () => {
+        const salvato = store.get();
+        if (!salvato) return;
+        isPro = true;
+        updatePlanUI();
+        try {
+            const { items } = await leggiCodici();
+            if (!haCodice(items, salvato)) { isPro = false; store.del(); updatePlanUI(); }
+        } catch (e) { /* offline: si mantiene il PRO salvato */ }
+    })();
 </script>
 
 </body>
